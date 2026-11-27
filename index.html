@@ -1,0 +1,790 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f8f5ff">
+    <title>StoryLearn - 物語で学ぶ英語</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- ヘッダー -->
+    <header class="header">
+        <a href="#home" class="logo">
+            <i class="fa-solid fa-book-open"></i>
+            StoryLearn
+        </a>
+
+        <div class="header-actions">
+            <span id="user-level" class="level-badge">未設定</span>
+            <button type="button" class="icon-button"
+                data-page="profile" aria-label="プロフィール">
+                <i class="fa-regular fa-circle-user"></i>
+            </button>
+        </div>
+    </header>
+
+    <div class="app-container">
+
+        <!-- サイドメニュー -->
+        <aside class="sidebar">
+            <nav class="navigation">
+                <button class="nav-item active" data-page="home">
+                    <i class="fa-solid fa-house"></i>
+                    ホーム
+                </button>
+
+                <button class="nav-item" data-page="library">
+                    <i class="fa-solid fa-book"></i>
+                    本棚
+                </button>
+
+                <button class="nav-item" data-page="vocabulary">
+                    <i class="fa-solid fa-book-bookmark"></i>
+                    単語帳
+                </button>
+
+                <button class="nav-item" data-page="review">
+                    <i class="fa-solid fa-rotate-right"></i>
+                    復習
+                </button>
+
+                <button class="nav-item" data-page="dictation">
+                    <i class="fa-solid fa-headphones"></i>
+                    ディクテーション
+                </button>
+
+                <button class="nav-item" data-page="stickers">
+                    <i class="fa-solid fa-star"></i>
+                    ステッカー
+                </button>
+
+                <button class="nav-item" data-page="ai">
+                    <i class="fa-solid fa-robot"></i>
+                    AIサポート
+                </button>
+
+                <button class="nav-item" data-page="profile">
+                    <i class="fa-solid fa-chart-simple"></i>
+                    学習記録
+                </button>
+            </nav>
+
+            <div class="sidebar-message">
+                <i class="fa-solid fa-seedling"></i>
+                <p>今日も少しずつ、<br>英語を楽しもう。</p>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <!-- =========================
+                 初回ヒアリング画面
+            ========================== -->
+            <section id="onboarding" class="page" hidden>
+
+                <div class="onboarding-card">
+
+                    <div class="ai-avatar">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+
+                    <h1>Welcome to StoryLearn!</h1>
+
+                    <p>
+                        あなたにぴったりの物語を見つけるために、
+                        いくつか質問させてください。
+                    </p>
+
+                    <form id="onboarding-form">
+
+                        <div class="question-group">
+                            <label for="username">あなたの名前</label>
+                            <input type="text" id="username"
+                                placeholder="ニックネームを入力"
+                                maxlength="30" required>
+                        </div>
+
+                        <div class="question-group">
+                            <label for="english-level">
+                                現在の英語レベル
+                            </label>
+
+                            <select id="english-level" required>
+                                <option value="">選択してください</option>
+                                <option value="A1">A1 - 入門</option>
+                                <option value="A2">A2 - 初級</option>
+                                <option value="B1">B1 - 中級</option>
+                                <option value="unknown">分からない</option>
+                            </select>
+                        </div>
+
+                        <div class="question-group">
+                            <label for="favorite-genre">
+                                好きな物語のジャンル
+                            </label>
+
+                            <select id="favorite-genre" required>
+                                <option value="">選択してください</option>
+                                <option value="folktale">日本の昔話</option>
+                                <option value="fairytale">童話</option>
+                                <option value="fantasy">ファンタジー</option>
+                                <option value="mystery">ミステリー</option>
+                                <option value="daily">日常</option>
+                                <option value="romance">恋愛</option>
+                                <option value="adventure">冒険</option>
+                            </select>
+                        </div>
+
+                        <div class="question-group">
+                            <label for="learning-goal">
+                                伸ばしたい英語力
+                            </label>
+
+                            <select id="learning-goal" required>
+                                <option value="">選択してください</option>
+                                <option value="reading">読解力</option>
+                                <option value="vocabulary">語彙力</option>
+                                <option value="listening">リスニング力</option>
+                                <option value="phrases">英語の表現力</option>
+                            </select>
+                        </div>
+
+                        <div class="question-group">
+                            <label for="study-time">
+                                1日の学習時間
+                            </label>
+
+                            <select id="study-time" required>
+                                <option value="5">5分</option>
+                                <option value="10">10分</option>
+                                <option value="15">15分</option>
+                                <option value="30">30分</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="primary-button">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            おすすめの物語を探す
+                        </button>
+
+                    </form>
+                </div>
+            </section>
+
+            <!-- =========================
+                 ホーム画面
+            ========================== -->
+            <section id="home" class="page">
+
+                <div class="welcome-banner">
+                    <div>
+                        <span class="subtitle">YOUR ENGLISH JOURNEY</span>
+
+                        <h1 id="welcome-message">
+                            物語から、英語の世界へ。
+                        </h1>
+
+                        <p>
+                            好きな物語を読みながら、
+                            自分のペースで英語を学ぼう。
+                        </p>
+
+                        <button class="primary-button" data-page="library">
+                            本棚を見る
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <div class="banner-decoration">
+                        <i class="fa-solid fa-book-open-reader"></i>
+                    </div>
+                </div>
+
+                <!-- 学習状況 -->
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <i class="fa-solid fa-book-open"></i>
+                        <h2 id="completed-count">0</h2>
+                        <p>読了した物語</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <i class="fa-solid fa-bookmark"></i>
+                        <h2 id="word-count">0</h2>
+                        <p>保存した単語</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <i class="fa-solid fa-star"></i>
+                        <h2 id="sticker-count">0 / 9</h2>
+                        <p>ステッカー</p>
+                    </div>
+
+                </div>
+
+                <!-- AIおすすめ作品 -->
+                <div class="section-heading">
+                    <h2>
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        あなたへのおすすめ
+                    </h2>
+                    <span class="small-label">Personalized</span>
+                </div>
+
+                <p id="recommendation-message">
+                    あなたの英語レベルや興味に合った物語を紹介します。
+                </p>
+
+                <div id="recommended-books" class="book-grid"></div>
+
+                <!-- 読書途中の作品 -->
+                <div class="section-heading">
+                    <h2>読書の続き</h2>
+                </div>
+
+                <div id="continue-reading" class="book-grid">
+                    <p class="empty-message">
+                        まだ読書中の作品はありません。
+                    </p>
+                </div>
+
+            </section>
+
+            <!-- =========================
+                 本棚画面
+            ========================== -->
+            <section id="library" class="page" hidden>
+
+                <div class="page-heading">
+                    <h1>My Library</h1>
+                    <p>自分の英語レベルに合った物語を見つけよう。</p>
+                </div>
+
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="search" id="book-search"
+                        placeholder="作品名を検索">
+                </div>
+
+                <div class="level-filter">
+                    <button class="filter-button active" data-level="all">
+                        すべて
+                    </button>
+                    <button class="filter-button" data-level="A1">
+                        A1・入門
+                    </button>
+                    <button class="filter-button" data-level="A2">
+                        A2・初級
+                    </button>
+                    <button class="filter-button" data-level="B1">
+                        B1・中級
+                    </button>
+                </div>
+
+                <div class="genre-filter">
+                    <label for="genre-filter">ジャンル</label>
+                    <select id="genre-filter">
+                        <option value="all">すべて</option>
+                        <option value="folktale">日本の昔話</option>
+                        <option value="fairytale">童話</option>
+                        <option value="fantasy">ファンタジー</option>
+                        <option value="mystery">ミステリー</option>
+                        <option value="daily">日常</option>
+                        <option value="romance">恋愛</option>
+                        <option value="adventure">冒険</option>
+                    </select>
+                </div>
+
+                <div id="library-books" class="book-grid"></div>
+
+            </section>
+
+            <!-- =========================
+                 電子書籍・読書画面
+            ========================== -->
+            <section id="reader" class="page" hidden>
+
+                <div class="reader-toolbar">
+
+                    <button class="back-button" data-page="library">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        本棚へ
+                    </button>
+
+                    <span id="reader-level" class="level-badge">A1</span>
+
+                    <button id="read-aloud" class="icon-button"
+                        aria-label="英文を読み上げる">
+                        <i class="fa-solid fa-volume-high"></i>
+                    </button>
+
+                </div>
+
+                <div class="reader-progress">
+                    <div id="reading-progress-bar"></div>
+                </div>
+
+                <article class="reader-paper">
+
+                    <h1 id="story-title"></h1>
+                    <p id="story-japanese-title"></p>
+
+                    <img id="story-illustration"
+                        alt="物語の挿絵" hidden>
+
+
+<!-- 日本語翻訳切り替え -->
+            <div class="reader-tools">
+
+                <div class="translation-control">
+
+                    <i class="fa-solid fa-language"></i>
+
+                    <span>日本語翻訳</span>
+
+                    <label class="translation-switch">
+
+                        <input type="checkbox" id="translation-toggle">
+
+                        <span class="switch-slider"></span>
+
+                    </label>
+
+                    <span id="translation-status">OFF</span>
+
+                </div>
+
+            </div>
+
+
+                    <div id="story-content" class="story-content"></div>
+
+                    <p class="reading-hint">
+                        <i class="fa-regular fa-lightbulb"></i>
+                        分からない単語をタップして意味を確認できます。
+                    </p>
+
+                </article>
+
+                <div class="reader-controls">
+
+                    <button id="previous-page" class="secondary-button">
+                        <i class="fa-solid fa-chevron-left"></i>
+                        前へ
+                    </button>
+
+                    <span id="page-number">1 / 1</span>
+
+                    <button id="next-page" class="primary-button">
+                        次へ
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+
+                </div>
+
+                <button id="finish-reading"
+                    class="primary-button" hidden>
+                    読了する
+                    <i class="fa-solid fa-check"></i>
+                </button>
+
+            </section>
+
+            <!-- =========================
+                 単語の意味確認
+            ========================== -->
+            <dialog id="word-modal" class="modal">
+
+                <button id="close-word-modal"
+                    class="close-button" aria-label="閉じる">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+                <span class="small-label">VOCABULARY</span>
+
+                <h2 id="selected-word"></h2>
+
+                <button id="pronounce-word" class="icon-button"
+                    aria-label="単語の発音を聞く">
+                    <i class="fa-solid fa-volume-high"></i>
+                </button>
+
+                <p id="word-meaning"></p>
+
+                <div class="example-box">
+                    <h3>例文</h3>
+                    <p id="word-example"></p>
+                </div>
+
+                <button id="save-word" class="primary-button">
+                    <i class="fa-solid fa-bookmark"></i>
+                    単語帳に追加
+                </button>
+
+            </dialog>
+
+            <!-- =========================
+                 読了後のクイズ画面
+            ========================== -->
+            <section id="quiz" class="page" hidden>
+
+                <div class="page-heading">
+                    <span class="subtitle">STORY QUIZ</span>
+                    <h1>理解度チェック</h1>
+                    <p>物語に登場した単語やフレーズを復習しよう。</p>
+                </div>
+
+                <div class="quiz-card">
+
+                    <p id="quiz-progress">Question 1</p>
+
+                    <h2 id="quiz-question"></h2>
+
+                    <div id="quiz-options" class="quiz-options"></div>
+
+                    <div id="quiz-feedback" aria-live="polite"></div>
+
+                    <button id="next-question"
+                        class="primary-button" disabled>
+                        次の問題へ
+                    </button>
+
+                </div>
+
+                <div id="quiz-result" class="result-card" hidden></div>
+
+            </section>
+
+            <!-- =========================
+                 単語帳画面
+            ========================== -->
+            <section id="vocabulary" class="page" hidden>
+
+                <div class="page-heading">
+                    <h1>My Vocabulary</h1>
+                    <p>物語で出会った単語を集めよう。</p>
+                </div>
+
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="search" id="vocabulary-search"
+                        placeholder="単語を検索">
+                </div>
+
+                <div class="vocabulary-summary">
+                    <p>登録単語数：<strong id="vocabulary-count">0</strong></p>
+
+                    <button class="primary-button" data-page="review">
+                        単語を復習する
+                    </button>
+                </div>
+
+                <div id="vocabulary-list" class="vocabulary-list">
+                    <p class="empty-message">
+                        まだ単語が登録されていません。
+                    </p>
+                </div>
+
+            </section>
+
+            <!-- =========================
+                 復習画面
+            ========================== -->
+            <section id="review" class="page" hidden>
+
+                <div class="page-heading">
+                    <h1>Review Time</h1>
+                    <p>覚えた単語や苦手なフレーズを復習しよう。</p>
+                </div>
+
+                <div id="review-empty" class="empty-message">
+                    単語帳に単語を登録すると復習できます。
+                </div>
+
+                <div id="review-area" hidden>
+
+                    <p id="review-progress">1 / 1</p>
+
+                    <button id="flashcard" class="flashcard">
+                        <span class="small-label">ENGLISH WORD</span>
+                        <strong id="flashcard-word"></strong>
+                        <span id="flashcard-meaning" hidden></span>
+                        <span>タップして意味を確認</span>
+                    </button>
+
+                    <div class="review-buttons">
+
+                        <button id="review-again" class="secondary-button">
+                            もう一度
+                        </button>
+
+                        <button id="review-known" class="primary-button">
+                            覚えた！
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="section-heading">
+                    <h2>間違えた問題</h2>
+                </div>
+
+                <div id="mistake-list"></div>
+
+            </section>
+
+            <!-- =========================
+                 ディクテーション画面
+            ========================== -->
+            <section id="dictation" class="page" hidden>
+
+                <div class="page-heading">
+                    <h1>Listening Practice</h1>
+                    <p>音声を聞いて、英文を書き取ろう。</p>
+                </div>
+
+                <div class="dictation-card">
+
+                    <label for="dictation-story">練習する物語</label>
+                    <select id="dictation-story"></select>
+
+                    <p id="dictation-progress"></p>
+
+                    <div class="audio-player">
+
+                        <button id="play-audio" class="audio-button"
+                            aria-label="英文の音声を再生">
+                            <i class="fa-solid fa-play"></i>
+                        </button>
+
+                        <p>タップして音声を再生</p>
+
+                        <label for="audio-speed">再生速度</label>
+                        <select id="audio-speed">
+                            <option value="0.7">ゆっくり</option>
+                            <option value="1" selected>標準</option>
+                            <option value="1.2">速め</option>
+                        </select>
+
+                    </div>
+
+                    <label for="dictation-answer">
+                        聞こえた英文を入力
+                    </label>
+
+                    <textarea id="dictation-answer"
+                        placeholder="Type what you hear..."
+                        rows="4"></textarea>
+
+                    <button id="check-dictation" class="primary-button">
+                        答え合わせ
+                    </button>
+
+                    <div id="dictation-feedback" aria-live="polite"></div>
+
+                    <button id="next-dictation"
+                        class="secondary-button" hidden>
+                        次の問題へ
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- =========================
+                 ステッカー画面
+            ========================== -->
+            <section id="stickers" class="page" hidden>
+
+                <div class="page-heading">
+                    <h1>Sticker Collection</h1>
+                    <p>物語を読み終えて、ステッカーを集めよう！</p>
+                </div>
+
+                <div class="collection-summary">
+                    <i class="fa-solid fa-trophy"></i>
+                    <h2 id="collection-count">0 / 9</h2>
+                    <p>獲得したステッカー</p>
+
+                    <div class="collection-progress">
+                        <div id="collection-progress-bar"></div>
+                    </div>
+                </div>
+
+                <div id="sticker-grid" class="sticker-grid"></div>
+
+            </section>
+
+            <!-- ステッカー獲得ダイアログ -->
+            <dialog id="sticker-modal" class="modal reward-modal">
+
+                <span class="subtitle">CONGRATULATIONS!</span>
+
+                <h2>ステッカーを獲得しました！</h2>
+
+                <div id="earned-sticker" class="earned-sticker"></div>
+
+                <h3 id="earned-sticker-name"></h3>
+
+                <p>物語を最後まで読めたね！</p>
+
+                <button id="start-quiz" class="primary-button">
+                    理解度チェックへ
+                </button>
+
+                <button id="close-reward" class="secondary-button">
+                    あとで復習する
+                </button>
+
+            </dialog>
+
+            <!-- =========================
+                 AIサポート画面
+            ========================== -->
+            <section id="ai" class="page" hidden>
+
+                <div class="page-heading">
+                    <h1>AI Learning Partner</h1>
+                    <p>あなたに合った英語学習をサポートします。</p>
+                </div>
+
+                <div class="ai-card">
+
+                    <div class="ai-avatar">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+
+                    <h2>あなたの学習アシスタント</h2>
+
+                    <div id="ai-learning-analysis">
+                        学習履歴に応じたアドバイスを表示します。
+                    </div>
+
+                    <button id="refresh-recommendations"
+                        class="primary-button">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        おすすめ作品を更新
+                    </button>
+
+                </div>
+
+                <div class="section-heading">
+                    <h2>あなたにおすすめの物語</h2>
+                </div>
+
+                <div id="ai-recommended-books" class="book-grid"></div>
+
+                <div class="ai-card future-feature">
+
+                    <span class="small-label">COMING SOON</span>
+
+                    <h2>あなただけの物語</h2>
+
+                    <p>
+                        英語レベルや好きなジャンル、
+                        苦手な単語に合わせたオリジナルストーリーを
+                        AIが生成する機能を開発予定です。
+                    </p>
+
+                    <button class="secondary-button" disabled>
+                        <i class="fa-solid fa-lock"></i>
+                        今後実装予定
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- =========================
+                 プロフィール・学習記録
+            ========================== -->
+            <section id="profile" class="page" hidden>
+
+                <div class="page-heading">
+                    <h1>My Learning Record</h1>
+                    <p>これまでの学習の成果を確認しよう。</p>
+                </div>
+
+                <div class="profile-card">
+                    <i class="fa-regular fa-circle-user"></i>
+                    <h2 id="profile-name">ゲスト</h2>
+                    <p id="profile-level">英語レベル：未設定</p>
+                    <p id="profile-genre"></p>
+                    <p id="profile-goal"></p>
+
+                    <button class="secondary-button"
+                        data-page="onboarding">
+                        学習プロフィールを変更
+                    </button>
+                </div>
+
+                <div class="section-heading">
+                    <h2>学習履歴</h2>
+                </div>
+
+                <div id="learning-history"></div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- スマートフォン用メニュー -->
+    <nav class="bottom-navigation">
+
+        <button class="bottom-nav-item active" data-page="home">
+            <i class="fa-solid fa-house"></i>
+            <span>ホーム</span>
+        </button>
+
+        <button class="bottom-nav-item" data-page="library">
+            <i class="fa-solid fa-book"></i>
+            <span>本棚</span>
+        </button>
+
+        <button class="bottom-nav-item" data-page="vocabulary">
+            <i class="fa-solid fa-book-bookmark"></i>
+            <span>単語帳</span>
+        </button>
+
+        <button class="bottom-nav-item" data-page="stickers">
+            <i class="fa-solid fa-star"></i>
+            <span>収集</span>
+        </button>
+
+        <button class="bottom-nav-item" data-page="ai">
+            <i class="fa-solid fa-robot"></i>
+            <span>AI</span>
+        </button>
+
+        <button class="bottom-nav-item" data-page="review">
+            <i class="fa-solid fa-rotate-right"></i>
+            <span>復習</span>
+        </button>
+
+        <button class="bottom-nav-item" data-page="dictation">
+            <i class="fa-solid fa-headphones"></i>
+            <span>音声</span>
+        </button>
+
+    </nav>
+
+    <!-- 通知メッセージ -->
+    <div id="toast" class="toast" role="status" hidden></div>
+
+    <!-- JavaScript -->
+    <script src="stories.js" defer></script>
+    <script src="script.js" defer></script>
+
+</body>
+</html>
